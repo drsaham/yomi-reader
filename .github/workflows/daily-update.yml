@@ -1,0 +1,38 @@
+name: Daily Japanese Story Update
+
+on:
+  schedule:
+    # يعمل يومياً الساعة 03:00 صباحاً بتوقيت UTC (06:00 صباحاً بتوقيت الأردن والسعودية)
+    - cron: '0 3 * * *'
+  workflow_dispatch: # يتيح لك تشغيل التحديث يدوياً في أي وقت للتجربة
+
+permissions:
+  contents: write
+
+jobs:
+  update-story:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install google-genai pydantic
+
+      - name: Generate new Japanese text
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python generate.py
+
+      - name: Commit and push updated story
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add daily-story.json
+          git commit -m "تحديث النص الياباني اليومي" || exit 0
+          git push
