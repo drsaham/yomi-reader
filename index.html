@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f7f5f0" />
+  <title>يومي (読み) — قارئ اليابانية اليومي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-alt: #efece4;
+      --text: #23201c;
+      --text-muted: #6c655c;
+      --accent: #9b3d2c;
+      --accent-soft: rgba(155, 61, 44, 0.12);
+      --border: #e3ddd2;
+      --token-hover: rgba(155, 61, 44, 0.10);
+      --token-active: rgba(155, 61, 44, 0.22);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+      --jp-size: 22px;
+    }
+
+    [data-theme="warm"] {
+      --bg: #f3ead8;
+      --surface: #fbf5e8;
+      --surface-alt: #e8dcc4;
+      --text: #35291d;
+      --text-muted: #76644f;
+      --accent: #8c4a27;
+      --accent-soft: rgba(140, 74, 39, 0.14);
+      --border: #dfd0b6;
+      --token-hover: rgba(140, 74, 39, 0.12);
+      --token-active: rgba(140, 74, 39, 0.24);
+    }
+
+    [data-theme="dark"] {
+      --bg: #16171a;
+      --surface: #202227;
+      --surface-alt: #2a2d34;
+      --text: #eceae4;
+      --text-muted: #9fa3ad;
+      --accent: #e07a64;
+      --accent-soft: rgba(224, 122, 100, 0.16);
+      --border: #31353e;
+      --token-hover: rgba(224, 122, 100, 0.16);
+      --token-active: rgba(224, 122, 100, 0.30);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding-bottom: 90px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 16px 8px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 600;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .theme-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      white-space: nowrap;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Status Notice */
+    .status-banner {
+      display: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    /* Story Card */
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .story-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .badge.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .story-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .story-title-ja {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 26px;
+      font-weight: 600;
+      direction: ltr;
+      margin: 0 0 6px;
+    }
+
+    .story-title-ar {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Japanese Paragraphs */
+    .jp-paragraph-block {
+      margin-bottom: 22px;
+    }
+
+    .jp-paragraph {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Noto Serif JP', serif;
+      font-size: var(--jp-size);
+      line-height: 2.35;
+      letter-spacing: 0.03em;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .token {
+      display: inline-block;
+      padding: 0 2px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .token:hover {
+      background: var(--token-hover);
+    }
+
+    .token.selected {
+      background: var(--token-active);
+    }
+
+    .punct {
+      display: inline;
+      cursor: default;
+    }
+
+    ruby {
+      ruby-position: over;
+    }
+
+    rt {
+      font-family: 'Noto Serif JP', sans-serif;
+      font-size: 0.52em;
+      color: var(--text-muted);
+      user-select: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .hide-furigana rt {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .para-translation {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border-right: 3px solid var(--accent);
+      border-radius: 10px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .show-translations .para-translation {
+      display: block;
+    }
+
+    .hint-text {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* Fallback Library List */
+    .library-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .lib-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .lib-item:hover {
+      border-color: var(--accent);
+    }
+
+    .lib-ja {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 19px;
+      font-weight: 600;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .lib-ar {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Vocabulary & Flashcards */
+    .vocab-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .vocab-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .vocab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vocab-word {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 20px;
+      font-weight: 600;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .vocab-reading {
+      font-size: 13px;
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    .vocab-meaning {
+      font-size: 15px;
+      margin-top: 2px;
+    }
+
+    .delete-btn {
+      border: none;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    /* Flashcard Box */
+    .flashcard-wrap {
+      text-align: center;
+    }
+
+    .flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 20px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .flashcard-front {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 36px;
+      font-weight: 600;
+      direction: ltr;
+    }
+
+    .flashcard-back {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      width: 100%;
+    }
+
+    .flashcard-nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+
+    /* Bottom Sheet (Word Inspector) */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bottom-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 18px 20px 26px;
+      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.18);
+      transform: translateY(105%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 60;
+    }
+
+    .bottom-sheet.open {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 99px;
+      margin: 0 auto 14px;
+    }
+
+    .sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .sheet-word {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 30px;
+      font-weight: 600;
+      direction: ltr;
+      line-height: 1.2;
+    }
+
+    .sheet-reading {
+      font-family: 'Noto Serif JP', sans-serif;
+      font-size: 16px;
+      color: var(--accent);
+      margin-top: 2px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .sheet-meaning {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 8px 0;
+    }
+
+    .sheet-note {
+      font-size: 14px;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    .sheet-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .primary-btn {
+      flex: 1;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .primary-btn.saved {
+      background: #2f7d4d;
+    }
+
+    .secondary-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-logo">読</div>
+          <div>
+            <div class="brand-title">يومي — قارئ اليابانية</div>
+            <div class="brand-sub">قراءة يومية متجددة بمستوى N4–N3</div>
+          </div>
+        </div>
+        <div class="theme-group">
+          <button class="icon-btn" data-theme-btn="light" title="ورقي">ورقي</button>
+          <button class="icon-btn" data-theme-btn="warm" title="دافئ">دافئ</button>
+          <button class="icon-btn" data-theme-btn="dark" title="ليلي">ليلي</button>
+        </div>
+      </div>
+
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="reader">نص اليوم</button>
+        <button class="tab-btn" data-tab="library">نصوص احتياطية</button>
+        <button class="tab-btn" data-tab="vocab">المفردات (<span id="vocabCount">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Reader View -->
+    <section id="view-reader">
+      <div class="controls">
+        <div class="controls-group">
+          <button id="toggleFurigana" class="pill-btn active">الفوريغانا: ظاهرة</button>
+          <button id="toggleTrans" class="pill-btn">ترجمة الفقرات</button>
+        </div>
+        <div class="controls-group">
+          <button id="fontMinus" class="pill-btn" aria-label="تصغير الخط">أ-</button>
+          <button id="fontPlus" class="pill-btn" aria-label="تكبير الخط">أ+</button>
+          <button id="reloadDaily" class="pill-btn" title="تحديث نص اليوم">تحديث</button>
+        </div>
+      </div>
+
+      <div id="statusBanner" class="status-banner"></div>
+
+      <article id="storyCard" class="story-card">
+        <div class="story-meta">
+          <div class="badges">
+            <span id="storyLevel" class="badge accent">N4-N3</span>
+            <span id="storyGenre" class="badge">أدبي</span>
+          </div>
+          <span id="storyDate"></span>
+        </div>
+
+        <div class="story-header">
+          <h1 id="storyTitleJa" class="story-title-ja">جاري تحميل نص اليوم...</h1>
+          <p id="storyTitleAr" class="story-title-ar"></p>
+        </div>
+
+        <div id="storyBody"></div>
+        <p class="hint-text">انقر على أي كلمة يابانية لعرض قراءتها ومعناها وحفظها للمراجعة.</p>
+      </article>
+    </section>
+
+    <!-- Fallback Library View -->
+    <section id="view-library" class="hidden">
+      <div class="library-list" id="libraryList"></div>
+    </section>
+
+    <!-- Saved Vocabulary View -->
+    <section id="view-vocab" class="hidden">
+      <div class="vocab-toolbar">
+        <strong>المفردات المحفوظة</strong>
+        <button id="toggleFlashcards" class="pill-btn">وضع البطاقات</button>
+      </div>
+
+      <div id="vocabListView" class="vocab-list"></div>
+      <div id="flashcardView" class="flashcard-wrap hidden"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Sheet for Word Details -->
+  <div id="sheetBackdrop" class="sheet-backdrop"></div>
+  <div id="wordSheet" class="bottom-sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-top">
+      <div>
+        <div id="sheetWord" class="sheet-word"></div>
+        <div id="sheetReading" class="sheet-reading"></div>
+      </div>
+      <span id="sheetPos" class="badge accent"></span>
+    </div>
+    <div id="sheetMeaning" class="sheet-meaning"></div>
+    <div id="sheetNote" class="sheet-note hidden"></div>
+    <div class="sheet-actions">
+      <button id="saveWordBtn" class="primary-btn">حفظ في المفردات</button>
+      <button id="closeSheetBtn" class="secondary-btn">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    // Built-in offline fallback stories
+    const FALLBACK_STORIES = [
+      {
+        date: "نص احتياطي 1",
+        title_ja: "雨の日の駅",
+        title_ar: "محطة القطار في يوم ممطر",
+        level: "N4-N3",
+        genre: "أدبي",
+        paragraphs: [
+          {
+            tokens: [
+              { surface: "朝から", reading: "あさから", meaning: "منذ الصباح", pos: "عبارة", note: "朝 + から" },
+              { surface: "静かな", reading: "しずかな", meaning: "هادئ", pos: "صفة-na", note: "" },
+              { surface: "雨", reading: "あめ", meaning: "مطر", pos: "اسم", note: "" },
+              { surface: "が", reading: "", meaning: "أداة الفاعل", pos: "أداة", note: "" },
+              { surface: "降り続いて", reading: "ふりつづいて", meaning: "يستمر في الهطول", pos: "فعل", note: "فعل مركب من 降る + 続く" },
+              { surface: "います", reading: "", meaning: "حالة مستمرة", pos: "فعل مساعد", note: "" },
+              { surface: "。", reading: "", meaning: "", pos: "ترقيم", note: "" },
+              { surface: "電車", reading: "でんしゃ", meaning: "قطار", pos: "اسم", note: "" },
+              { surface: "を", reading: "", meaning: "أداة المفعول به", pos: "أداة", note: "" },
+              { surface: "待つ", reading: "まつ", meaning: "ينتظر", pos: "فعل", note: "يعدل الاسم التالي 間" },
+              { surface: "間", reading: "あいだ", meaning: "أثناء / فترة", pos: "اسم", note: "" },
+              { surface: "、", reading: "", meaning: "", pos: "ترقيم", note: "" },
+              { surface: "ホーム", reading: "", meaning: "رصيف المحطة", pos: "اسم", note: "اختصار من Platform" },
+              { surface: "の", reading: "", meaning: "أداة الإضافة", pos: "أداة", note: "" },
+              { surface: "ベンチ", reading: "", meaning: "مقعد", pos: "اسم", note: "" },
+              { surface: "に", reading: "", meaning: "على", pos: "أداة", note: "" },
+              { surface: "座りました", reading: "すわりました", meaning: "جلستُ", pos: "فعل", note: "الماضي المهذب من 座る" },
+              { surface: "。", reading: "", meaning: "", pos: "ترقيم", note: "" }
+            ],
+            translation_ar: "يهطل مطر هادئ بلا انقطاع منذ الصباح. وأثناء انتظاري للقطار، جلستُ على مقعد رصيف المحطة."
+          },
+          {
+            tokens: [
+              { surface: "遠く", reading: "とおく", meaning: "في البعيد", pos: "اسم", note: "" },
+              { surface: "から", reading: "", meaning: "من", pos: "أداة", note: "" },
+              { surface: "白い", reading: "しろい", meaning: "أبيض", pos: "صفة-i", note: "" },
+              { surface: "光", reading: "ひかり", meaning: "ضوء", pos: "اسم", note: "" },
+              { surface: "が", reading: "", meaning: "أداة الفاعل", pos: "أداة", note: "" },
+              { surface: "近づいて", reading: "ちかづいて", meaning: "يقترب", pos: "فعل", note: "صيغة て من 近づく" },
+              { surface: "きて", reading: "", meaning: "نحوي", pos: "فعل مساعد", note: "" },
+              { surface: "、", reading: "", meaning: "", pos: "ترقيم", note: "" },
+              { surface: "濡れた", reading: "ぬれた", meaning: "مبلل", pos: "فعل", note: "الماضي من 濡れる يستخدم كصفة" },
+              { surface: "線路", reading: "せんろ", meaning: "سكة الحديد", pos: "اسم", note: "" },
+              { surface: "を", reading: "", meaning: "أداة المفعول به", pos: "أداة", note: "" },
+              { surface: "やさしく", reading: "", meaning: "بلطف", pos: "ظرف", note: "من الصفة やさしい" },
+              { surface: "照らしました", reading: "てらしました", meaning: "أضاءَ", pos: "فعل", note: "من 照らす" },
+              { surface: "。", reading: "", meaning: "", pos: "ترقيم", note: "" }
+            ],
+            translation_ar: "اقترب ضوء أبيض من بعيد، فأضاء سكة الحديد المبللة بلطف."
+          }
+        ]
+      },
+      {
+        date: "نص احتياطي 2",
+        title_ja: "名前のない手紙",
+        title_ar: "الرسالة غير الموقّعة",
+        level: "N4-N3",
+        genre: "غموض هادئ",
+        paragraphs: [
+          {
+            tokens: [
+              { surface: "机", reading: "つくえ", meaning: "مكتب / طاولة", pos: "اسم", note: "" },
+              { surface: "の", reading: "", meaning: "أداة الإضافة", pos: "أداة", note: "" },
+              { surface: "引き出し", reading: "ひきだし", meaning: "دُرج", pos: "اسم", note: "" },
+              { surface: "を", reading: "", meaning: "أداة المفعول به", pos: "أداة", note: "" },
+              { surface: "整理して", reading: "せいりして", meaning: "أرتّب", pos: "فعل", note: "من 整理する" },
+              { surface: "いる", reading: "", meaning: "استمرارية", pos: "فعل مساعد", note: "" },
+              { surface: "と", reading: "", meaning: "فإذا بـ / بينما", pos: "أداة", note: "تستخدم للمفاجأة أثناء فعل ما" },
+              { surface: "、", reading: "", meaning: "", pos: "ترقيم", note: "" },
+              { surface: "一通", reading: "いっつう", meaning: "رسالة واحدة", pos: "عدّاد", note: "عدّاد للرسائل والوثائق" },
+              { surface: "の", reading: "", meaning: "أداة الإضافة", pos: "أداة", note: "" },
+              { surface: "封筒", reading: "ふうとう", meaning: "ظرف رسالة", pos: "اسم", note: "" },
+              { surface: "が", reading: "", meaning: "أداة الفاعل", pos: "أداة", note: "" },
+              { surface: "出てきました", reading: "でてきました", meaning: "ظهر / خرج", pos: "فعل", note: "" },
+              { surface: "。", reading: "", meaning: "", pos: "ترقيم", note: "" }
+            ],
+            translation_ar: "بينما كنتُ أرتّب درج المكتب، ظهر ظرف رسالة واحد."
+          },
+          {
+            tokens: [
+              { surface: "差出人", reading: "さしだしにん", meaning: "المرسِل", pos: "اسم", note: "" },
+              { surface: "の", reading: "", meaning: "أداة الإضافة", pos: "أداة", note: "" },
+              { surface: "名前", reading: "なまえ", meaning: "اسم", pos: "اسم", note: "" },
+              { surface: "は", reading: "", meaning: "أداة الموضوع", pos: "أداة", note: "" },
+              { surface: "どこにも", reading: "", meaning: "في أي مكان (مع النفي)", pos: "ظرف", note: "" },
+              { surface: "書いて", reading: "かいて", meaning: "مكتوب", pos: "فعل", note: "～てありません تفيد بقاء أثر الفعل منفياً" },
+              { surface: "ありません", reading: "", meaning: "ليس موجوداً", pos: "فعل مساعد", note: "" },
+              { surface: "でした", reading: "", meaning: "كان", pos: "فعل مساعد", note: "" },
+              { surface: "が", reading: "", meaning: "ولكن", pos: "أداة ربط", note: "" },
+              { surface: "、", reading: "", meaning: "", pos: "ترقيم", note: "" },
+              { surface: "懐かしい", reading: "なつかしい", meaning: "يبعث على الحنين", pos: "صفة-i", note: "" },
+              { surface: "字", reading: "じ", meaning: "خطّ / حروف", pos: "اسم", note: "" },
+              { surface: "でした", reading: "", meaning: "كان", pos: "فعل مساعد", note: "" },
+              { surface: "。", reading: "", meaning: "", pos: "ترقيم", note: "" }
+            ],
+            translation_ar: "لم يكن اسم المرسل مكتوباً في أي مكان، لكن الخطّ كان مألوفاً يبعث على الحنين."
+          }
+        ]
+      }
+    ];
+
+    // App State
+    const state = {
+      theme: localStorage.getItem("yomi_theme") || "light",
+      fontSize: Number(localStorage.getItem("yomi_font_size")) || 22,
+      showFurigana: localStorage.getItem("yomi_furigana") !== "false",
+      showTranslations: false,
+      vocab: JSON.parse(localStorage.getItem("yomi_vocab") || "[]"),
+      flashcardMode: false,
+      flashcardIndex: 0,
+      flashcardRevealed: false,
+      currentToken: null,
+      dailyStory: null
+    };
+
+    // DOM Elements
+    const storyCard = document.getElementById("storyCard");
+    const storyBody = document.getElementById("storyBody");
+    const statusBanner = document.getElementById("statusBanner");
+    const vocabCountEl = document.getElementById("vocabCount");
+
+    // Theme Setup
+    function applyTheme(theme) {
+      state.theme = theme;
+      localStorage.setItem("yomi_theme", theme);
+      document.documentElement.setAttribute("data-theme", theme === "light" ? "" : theme);
+      document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.themeBtn === theme);
+      });
+    }
+
+    // Font Size Setup
+    function applyFontSize(size) {
+      state.fontSize = Math.min(34, Math.max(16, size));
+      localStorage.setItem("yomi_font_size", state.fontSize);
+      document.documentElement.style.setProperty("--jp-size", state.fontSize + "px");
+    }
+
+    // Furigana Setup
+    function applyFurigana() {
+      storyCard.classList.toggle("hide-furigana", !state.showFurigana);
+      const btn = document.getElementById("toggleFurigana");
+      btn.classList.toggle("active", state.showFurigana);
+      btn.textContent = state.showFurigana ? "الفوريغانا: ظاهرة" : "الفوريغانا: مخفية";
+      localStorage.setItem("yomi_furigana", state.showFurigana);
+    }
+
+    function showBanner(msg) {
+      if (!msg) {
+        statusBanner.classList.remove("show");
+        statusBanner.textContent = "";
+      } else {
+        statusBanner.textContent = msg;
+        statusBanner.classList.add("show");
+      }
+    }
+
+    // Render Story
+    function renderStory(story) {
+      document.getElementById("storyLevel").textContent = story.level || "N4-N3";
+      document.getElementById("storyGenre").textContent = story.genre || "أدبي";
+      document.getElementById("storyDate").textContent = story.date ? `تحديث: ${story.date}` : "";
+      document.getElementById("storyTitleJa").textContent = story.title_ja || "";
+      document.getElementById("storyTitleAr").textContent = story.title_ar || "";
+
+      storyBody.innerHTML = "";
+      (story.paragraphs || []).forEach(para => {
+        const block = document.createElement("div");
+        block.className = "jp-paragraph-block";
+
+        const p = document.createElement("div");
+        p.className = "jp-paragraph";
+
+        (para.tokens || []).forEach(token => {
+          const isPunct = token.pos === "ترقيم" || (!token.meaning && !token.reading && /^[、。「」『』！？…・\s]+$/.test(token.surface));
+          if (isPunct) {
+            const span = document.createElement("span");
+            span.className = "punct";
+            span.textContent = token.surface;
+            p.appendChild(span);
+          } else {
+            const span = document.createElement("span");
+            span.className = "token";
+            if (token.reading && token.reading !== token.surface) {
+              const ruby = document.createElement("ruby");
+              ruby.textContent = token.surface;
+              const rt = document.createElement("rt");
+              rt.textContent = token.reading;
+              ruby.appendChild(rt);
+              span.appendChild(ruby);
+            } else {
+              span.textContent = token.surface;
+            }
+            span.addEventListener("click", () => openWordSheet(token, span));
+            p.appendChild(span);
+          }
+        });
+
+        block.appendChild(p);
+
+        if (para.translation_ar) {
+          const tr = document.createElement("div");
+          tr.className = "para-translation";
+          tr.textContent = para.translation_ar;
+          block.appendChild(tr);
+        }
+
+        storyBody.appendChild(block);
+      });
+    }
+
+    // Load Daily Story from daily-story.json
+    async function loadDailyStory(manual = false) {
+      showBanner("");
+      try {
+        const res = await fetch(`./daily-story.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (!data || !Array.isArray(data.paragraphs)) throw new Error("Invalid JSON");
+        state.dailyStory = data;
+        localStorage.setItem("yomi_cached_daily", JSON.stringify(data));
+        renderStory(data);
+        if (manual) showBanner("تم تحديث نص اليوم بنجاح.");
+      } catch (err) {
+        const cached = localStorage.getItem("yomi_cached_daily");
+        if (cached) {
+          state.dailyStory = JSON.parse(cached);
+          renderStory(state.dailyStory);
+          showBanner("أنت تعمل دون اتصال؛ تم عرض آخر نص يومي محفوظ على جهازك.");
+        } else {
+          renderStory(FALLBACK_STORIES[0]);
+          showBanner("تعذّر تحميل daily-story.json حالياً (يعمل تلقائياً بعد الرفع على GitHub Pages)؛ تم عرض نص احتياطي.");
+        }
+      }
+    }
+
+    // Word Bottom Sheet
+    const sheetBackdrop = document.getElementById("sheetBackdrop");
+    const wordSheet = document.getElementById("wordSheet");
+    const saveWordBtn = document.getElementById("saveWordBtn");
+
+    function isWordSaved(surface) {
+      return state.vocab.some(v => v.surface === surface);
+    }
+
+    function openWordSheet(token, el) {
+      document.querySelectorAll(".token.selected").forEach(t => t.classList.remove("selected"));
+      if (el) el.classList.add("selected");
+      state.currentToken = token;
+
+      document.getElementById("sheetWord").textContent = token.surface;
+      document.getElementById("sheetReading").textContent = token.reading || "";
+      document.getElementById("sheetPos").textContent = token.pos || "كلمة";
+      document.getElementById("sheetMeaning").textContent = token.meaning || "—";
+
+      const noteEl = document.getElementById("sheetNote");
+      if (token.note) {
+        noteEl.textContent = "ملاحظة: " + token.note;
+        noteEl.classList.remove("hidden");
+      } else {
+        noteEl.classList.add("hidden");
+      }
+
+      updateSaveButton();
+      sheetBackdrop.classList.add("open");
+      wordSheet.classList.add("open");
+    }
+
+    function closeWordSheet() {
+      sheetBackdrop.classList.remove("open");
+      wordSheet.classList.remove("open");
+      document.querySelectorAll(".token.selected").forEach(t => t.classList.remove("selected"));
+    }
+
+    function updateSaveButton() {
+      if (!state.currentToken) return;
+      const saved = isWordSaved(state.currentToken.surface);
+      saveWordBtn.textContent = saved ? "محفوظة في المفردات ✓" : "حفظ في المفردات";
+      saveWordBtn.classList.toggle("saved", saved);
+    }
+
+    saveWordBtn.addEventListener("click", () => {
+      if (!state.currentToken) return;
+      const idx = state.vocab.findIndex(v => v.surface === state.currentToken.surface);
+      if (idx >= 0) {
+        state.vocab.splice(idx, 1);
+      } else {
+        state.vocab.unshift({ ...state.currentToken });
+      }
+      localStorage.setItem("yomi_vocab", JSON.stringify(state.vocab));
+      updateSaveButton();
+      renderVocab();
+    });
+
+    sheetBackdrop.addEventListener("click", closeWordSheet);
+    document.getElementById("closeSheetBtn").addEventListener("click", closeWordSheet);
+
+    // Fallback Library
+    function renderLibrary() {
+      const list = document.getElementById("libraryList");
+      list.innerHTML = "";
+      FALLBACK_STORIES.forEach(story => {
+        const item = document.createElement("div");
+        item.className = "lib-item";
+        item.innerHTML = `
+          <div>
+            <div class="lib-ja">${story.title_ja}</div>
+            <div class="lib-ar">${story.title_ar}</div>
+          </div>
+          <span class="badge accent">${story.level}</span>
+        `;
+        item.addEventListener("click", () => {
+          renderStory(story);
+          switchTab("reader");
+          showBanner("أنت تقرأ الآن نصاً من المكتبة الاحتياطية. اضغط «تحديث» للعودة إلى نص اليوم.");
+        });
+        list.appendChild(item);
+      });
+    }
+
+    // Vocabulary & Flashcards
+    function renderVocab() {
+      vocabCountEl.textContent = state.vocab.length;
+      const listEl = document.getElementById("vocabListView");
+      const flashEl = document.getElementById("flashcardView");
+
+      if (state.vocab.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">لا توجد مفردات محفوظة بعد.<br>انقر على أي كلمة أثناء القراءة واضغط «حفظ في المفردات».</div>`;
+        flashEl.innerHTML = listEl.innerHTML;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      state.vocab.forEach((v, i) => {
+        const card = document.createElement("div");
+        card.className = "vocab-card";
+        card.innerHTML = `
+          <div>
+            <div>
+              <span class="vocab-word">${v.surface}</span>
+              ${v.reading ? `<span class="vocab-reading">${v.reading}</span>` : ""}
+            </div>
+            <div class="vocab-meaning">${v.meaning}</div>
+          </div>
+          <button class="delete-btn" data-del="${i}">حذف</button>
+        `;
+        card.querySelector("[data-del]").addEventListener("click", () => {
+          state.vocab.splice(i, 1);
+          localStorage.setItem("yomi_vocab", JSON.stringify(state.vocab));
+          if (state.flashcardIndex >= state.vocab.length) state.flashcardIndex = 0;
+          renderVocab();
+        });
+        listEl.appendChild(card);
+      });
+
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const flashEl = document.getElementById("flashcardView");
+      if (state.vocab.length === 0) return;
+      const item = state.vocab[state.flashcardIndex % state.vocab.length];
+      flashEl.innerHTML = `
+        <div class="flashcard" id="flashcardBox">
+          <div class="flashcard-front">${item.surface}</div>
+          ${state.flashcardRevealed ? `
+            <div class="flashcard-back">
+              ${item.reading ? `<div style="color:var(--accent); font-size:18px; margin-bottom:6px;">${item.reading}</div>` : ""}
+              <div style="font-size:20px; font-weight:700;">${item.meaning}</div>
+              ${item.note ? `<div style="font-size:13px; color:var(--text-muted); margin-top:6px;">${item.note}</div>` : ""}
+            </div>
+          ` : `<div style="margin-top:14px; font-size:13px; color:var(--text-muted);">انقر على البطاقة لإظهار القراءة والمعنى</div>`}
+        </div>
+        <div class="flashcard-nav">
+          <button class="secondary-btn" id="prevCard">السابقة</button>
+          <span class="badge" style="align-self:center;">${state.flashcardIndex + 1} / ${state.vocab.length}</span>
+          <button class="secondary-btn" id="nextCard">التالية</button>
+        </div>
+      `;
+
+      document.getElementById("flashcardBox").addEventListener("click", () => {
+        state.flashcardRevealed = !state.flashcardRevealed;
+        renderFlashcard();
+      });
+      document.getElementById("prevCard").addEventListener("click", () => {
+        state.flashcardIndex = (state.flashcardIndex - 1 + state.vocab.length) % state.vocab.length;
+        state.flashcardRevealed = false;
+        renderFlashcard();
+      });
+      document.getElementById("nextCard").addEventListener("click", () => {
+        state.flashcardIndex = (state.flashcardIndex + 1) % state.vocab.length;
+        state.flashcardRevealed = false;
+        renderFlashcard();
+      });
+    }
+
+    // Tabs Switching
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.getElementById("view-reader").classList.toggle("hidden", tabName !== "reader");
+      document.getElementById("view-library").classList.toggle("hidden", tabName !== "library");
+      document.getElementById("view-vocab").classList.toggle("hidden", tabName !== "vocab");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.themeBtn));
+    });
+
+    document.getElementById("toggleFurigana").addEventListener("click", () => {
+      state.showFurigana = !state.showFurigana;
+      applyFurigana();
+    });
+
+    document.getElementById("toggleTrans").addEventListener("click", (e) => {
+      state.showTranslations = !state.showTranslations;
+      storyCard.classList.toggle("show-translations", state.showTranslations);
+      e.target.classList.toggle("active", state.showTranslations);
+    });
+
+    document.getElementById("fontPlus").addEventListener("click", () => applyFontSize(state.fontSize + 2));
+    document.getElementById("fontMinus").addEventListener("click", () => applyFontSize(state.fontSize - 2));
+    document.getElementById("reloadDaily").addEventListener("click", () => loadDailyStory(true));
+
+    document.getElementById("toggleFlashcards").addEventListener("click", (e) => {
+      state.flashcardMode = !state.flashcardMode;
+      e.target.classList.toggle("active", state.flashcardMode);
+      e.target.textContent = state.flashcardMode ? "عرض القائمة" : "وضع البطاقات";
+      document.getElementById("vocabListView").classList.toggle("hidden", state.flashcardMode);
+      document.getElementById("flashcardView").classList.toggle("hidden", !state.flashcardMode);
+      state.flashcardRevealed = false;
+      renderFlashcard();
+    });
+
+    // Init
+    applyTheme(state.theme);
+    applyFontSize(state.fontSize);
+    applyFurigana();
+    renderLibrary();
+    renderVocab();
+    loadDailyStory(false);
+  </script>
+</body>
+</html>
