@@ -30,6 +30,13 @@ class DailyStory(BaseModel):
     paragraphs: List[Paragraph]
 
 
+EXCLUDED_KEYWORDS = (
+    "embedding", "imagen", "veo", "tts", "audio", "image",
+    "live", "robotics", "computer-use", "deep-research", "aqa",
+    "customtools", "native-audio"
+)
+
+
 def get_previous_title() -> str:
     if os.path.exists("daily-story.json"):
         try:
@@ -41,26 +48,81 @@ def get_previous_title() -> str:
     return ""
 
 
-def generate_with_retry(client, prompt, max_attempts=5):
-    wait_seconds = [15, 30, 45, 60]
-    for attempt in range(1, max_attempts + 1):
-        try:
-            return client.models.generate_content(
-                model="gemini-3.5-flash-lite",
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=DailyStory,
-                    temperature=0.9,
-                ),
-            )
-        except APIError as e:
-            if e.code in (429, 500, 503, 504) and attempt < max_attempts:
-                delay = wait_seconds[attempt - 1]
-                print(f"Attempt {attempt} failed with HTTP {e.code}. Retrying in {delay}s...")
-                time.sleep(delay)
-            else:
-                raise
+def get_candidate_models(client) -> List[str]:
+    fallback = [
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3-flash-preview",
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-pro",
+    ]
+    discovered = []
+    try:
+        for m in client.models.list():
+            name = (getattr(m, "name", "") or "").removeprefix("models/")
+            actions = getattr(m, "supported_actions", None) or []
+            if not name.startswith("gemini-"):
+                continue
+            if actions and "generateContent" not in actions:
+                continue
+            if any(k in name.lower() for k in EXCLUDED_KEYWORDS):
+                continue
+            discovered.append(name)
+    except Exception as e:
+        print(f"Could not list models dynamically: {e}")
+
+    def sort_key(model_name: str):
+        lower = model_name.lower()
+        is_flash = 0 if "flash" in lower else 1
+        is_newer = 0 if ("3." in lower or "3-" in lower) else 1
+        is_lite = 1 if "lite" in lower else 0
+        return (is_flash, is_newer, is_lite, model_name)
+
+    ordered = sorted(set(discovered), key=sort_key)
+    for name in fallback:
+        if name not in ordered:
+            ordered.append(name)
+
+    print("Candidate models:", ordered[:10])
+    return ordered[:10]
+
+
+def generate_story(client, prompt) -> dict:
+    models = get_candidate_models(client)
+    last_error = None
+
+    for model_name in models:
+        for attempt in range(1, 3):
+            try:
+                print(f"Trying model: {model_name} (attempt {attempt})...")
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_schema=DailyStory,
+                        temperature=0.9,
+                    ),
+                )
+                data = json.loads(response.text)
+                if not data.get("paragraphs"):
+                    raise ValueError("Empty paragraphs in response.")
+                print(f"Success with model: {model_name}")
+                return data
+            except APIError as e:
+                last_error = e
+                code = getattr(e, "code", None)
+                print(f"Model {model_name} failed (HTTP {code}): {e}")
+                if code in (429, 500, 503, 504) and attempt < 2:
+                    time.sleep(10)
+                    continue
+                break
+            except Exception as e:
+                last_error = e
+                print(f"Model {model_name} error: {e}")
+                break
+
+    raise RuntimeError(f"All candidate models failed. Last error: {last_error}")
 
 
 def main():
@@ -89,8 +151,7 @@ def main():
 7. قدّم ترجمة عربية فصيحة وسلسة لكل فقرة في translation_ar.
 """
 
-    response = generate_with_retry(client, prompt)
-    data = json.loads(response.text)
+    data = generate_story(client, prompt)
     data["date"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     with open("daily-story.json", "w", encoding="utf-8") as f:
