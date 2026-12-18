@@ -1,10 +1,12 @@
 import os
 import json
+import time
 from datetime import datetime, timezone
 from typing import List
 from pydantic import BaseModel, Field
 from google import genai
 from google.genai import types
+from google.genai.errors import APIError
 
 
 class Token(BaseModel):
@@ -39,6 +41,28 @@ def get_previous_title() -> str:
     return ""
 
 
+def generate_with_retry(client, prompt, max_attempts=5):
+    wait_seconds = [15, 30, 45, 60]
+    for attempt in range(1, max_attempts + 1):
+        try:
+            return client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=DailyStory,
+                    temperature=0.9,
+                ),
+            )
+        except APIError as e:
+            if e.code in (429, 500, 503, 504) and attempt < max_attempts:
+                delay = wait_seconds[attempt - 1]
+                print(f"Attempt {attempt} failed with HTTP {e.code}. Retrying in {delay}s...")
+                time.sleep(delay)
+            else:
+                raise
+
+
 def main():
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
@@ -65,16 +89,7 @@ def main():
 7. قدّم ترجمة عربية فصيحة وسلسة لكل فقرة في translation_ar.
 """
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=DailyStory,
-            temperature=0.9,
-        ),
-    )
-
+    response = generate_with_retry(client, prompt)
     data = json.loads(response.text)
     data["date"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
