@@ -1,78 +1,15 @@
 {
-  "title_ja": "雨の音を聞く庭",
-  "title_ar": "حديقة تストمع إلى صوت المطر",
+  "title_ja": "坂の上の古い喫茶店",
+  "title_ar": "المقهى القديم على التل",
   "level": "N4-N3",
-  "genre": "تأملي / يوميات",
+  "genre": "تأملي هادئ",
   "paragraphs": [
     {
       "tokens": [
         {
-          "surface": "静かな",
-          "reading": "しずかな",
-          "meaning": "هادئ",
-          "pos": "صفة-na",
-          "note": ""
-        },
-        {
-          "surface": "雨",
-          "reading": "あめ",
-          "meaning": "مطر",
-          "pos": "اسم",
-          "note": ""
-        },
-        {
-          "surface": "が",
-          "reading": "",
-          "meaning": "أداة الفاعل",
-          "pos": "أداة",
-          "note": ""
-        },
-        {
-          "surface": "降る",
-          "reading": "ふる",
-          "meaning": "يسقط (المطر)",
-          "pos": "فعل",
-          "note": ""
-        },
-        {
-          "surface": "午後",
-          "reading": "ごご",
-          "meaning": "بعد الظهر",
-          "pos": "اسم",
-          "note": ""
-        },
-        {
-          "surface": "に",
-          "reading": "",
-          "meaning": "في",
-          "pos": "أداة",
-          "note": "أداة تحديد الزمان"
-        },
-        {
-          "surface": "、",
-          "reading": "",
-          "meaning": "",
-          "pos": "ترقيم",
-          "note": ""
-        },
-        {
-          "surface": "私",
-          "reading": "わたし",
-          "meaning": "أنا",
-          "pos": "ضمير",
-          "note": ""
-        },
-        {
-          "surface": "は",
-          "reading": "",
-          "meaning": "أداة المبتدأ",
-          "pos": "أداة",
-          "note": ""
-        },
-        {
-          "surface": "いとこ",
-          "reading": "",
-          "meaning": "قريب / ابن العم",
+          "surface": "坂",
+          "reading": "さか",
+          "meaning": "تل / منحدر",
           "pos": "اسم",
           "note": ""
         },
@@ -81,61 +18,12 @@
           "reading": "",
           "meaning": "الخاص بـ",
           "pos": "أداة",
-          "note": "أداة الملكية"
+          "note": "أداة إضافية"
         },
         {
-          "surface": "古い",
-          "reading": "ふるい",
-          "meaning": "قديم",
-          "pos": "صفة-i",
-          "note": ""
-        },
-        {
-          "surface": "家",
-          "reading": "いえ",
-          "meaning": "منزل",
-          "pos": "اسم",
-          "note": ""
-        },
-        {
-          "surface": "を",
-          "reading": "",
-          "meaning": "أداة المفعول",
-          "pos": "أداة",
-          "note": ""
-        },
-        {
-          "surface": "訪ねた",
-          "reading": "たずねた",
-          "meaning": "زار",
-          "pos": "فعل",
-          "note": "صيغة الماضي للفعل 訪ねる"
-        },
-        {
-          "surface": "。",
-          "reading": "",
-          "meaning": "",
-          "pos": "ترقيم",
-          "note": ""
-        },
-        {
-          "surface": "庭",
-          "reading": "にわ",
-          "meaning": "حديقة",
-          "pos": "اسم",
-          "note": ""
-        },
-        {
-          "surface": "の",
-          "reading": "",
-          "meaning": "في / الخاص بـ",
-          "pos": "أداة",
-          "note": ""
-        },
-        {
-          "surface": "真ん中",
-          "reading": "まんなか",
-          "meaning": "منتصف / وسط",
+          "surface": "途中",
+          "reading": "とちゅう",
+          "meaning": "منتصف الطريق",
           "pos": "اسم",
           "note": ""
         },
@@ -144,7 +32,7 @@
           "reading": "",
           "meaning": "في",
           "pos": "أداة",
-          "note": "أداة تحديد المكان"
+          "note": "تحدد المكان"
         },
         {
           "surface": "、",
@@ -157,36 +45,29 @@
           "surface": "小さな",
           "reading": "ちいさな",
           "meaning": "صغير",
-          "pos": "صفة",
-          "note": ""
+          "pos": "صفة-na",
+          "note": "تسبق الاسم مباشرة"
         },
         {
-          "surface": "丸い",
-          "reading": "まるい",
-          "meaning": "دائري / مدور",
-          "pos": "صفة-i",
-          "note": ""
-        },
-        {
-          "surface": "池",
-          "reading": "いけ",
-          "meaning": "بركة مياه",
+          "surface": "喫茶店",
+          "reading": "きっさてん",
+          "meaning": "مقهى",
           "pos": "اسم",
           "note": ""
         },
         {
           "surface": "が",
           "reading": "",
-          "meaning": "أداة الفاعل",
+          "meaning": "فاعل",
           "pos": "أداة",
-          "note": ""
+          "note": "تحدد الفاعل"
         },
         {
-          "surface": "ある",
+          "surface": "あります",
           "reading": "",
           "meaning": "يوجد",
           "pos": "فعل",
-          "note": "للجماد"
+          "note": "لغير العاقل"
         },
         {
           "surface": "。",
@@ -194,32 +75,48 @@
           "meaning": "",
           "pos": "ترقيم",
           "note": ""
-        }
-      ],
-      "translation_ar": "في بعد ظهر يوم ممطر وهادئ، زرت منزل ابن عمي القديم. وفي وسط الحديقة، كانت هناك بركة مياه صغيرة ومدورة."
-    },
-    {
-      "tokens": [
+        },
         {
-          "surface": "水面",
-          "reading": "すいめん",
-          "meaning": "سطح الماء",
+          "surface": "木製",
+          "reading": "もくせい",
+          "meaning": "خشبي",
           "pos": "اسم",
           "note": ""
         },
         {
-          "surface": "に",
+          "surface": "の",
           "reading": "",
-          "meaning": "على",
+          "meaning": "من",
           "pos": "أداة",
           "note": ""
         },
         {
-          "surface": "は",
+          "surface": "扉",
+          "reading": "とびら",
+          "meaning": "باب",
+          "pos": "اسم",
+          "note": ""
+        },
+        {
+          "surface": "を",
           "reading": "",
-          "meaning": "أداة التأكيد",
+          "meaning": "مفعول به",
           "pos": "أداة",
           "note": ""
+        },
+        {
+          "surface": "開ける",
+          "reading": "あける",
+          "meaning": "تفتح",
+          "pos": "فعل",
+          "note": "صيغة المصدر"
+        },
+        {
+          "surface": "と",
+          "reading": "",
+          "meaning": "عندما",
+          "pos": "أداة",
+          "note": "أداة شرطية للمصادفة"
         },
         {
           "surface": "、",
@@ -229,53 +126,53 @@
           "note": ""
         },
         {
-          "surface": "落ちてくる",
-          "reading": "おちてくる",
-          "meaning": "يتساقط",
-          "pos": "فعل",
-          "note": "ترتيب الفعلين 落ちる + くる"
+          "surface": "香ばしい",
+          "reading": "こうばしい",
+          "meaning": "زكية الرائحة",
+          "pos": "صفة-i",
+          "note": ""
         },
         {
-          "surface": "雨粒",
-          "reading": "あまつぶ",
-          "meaning": "قطرات المطر",
+          "surface": "コーヒー",
+          "reading": "",
+          "meaning": "قهوة",
+          "pos": "اسم",
+          "note": "كلمة دخيلة"
+        },
+        {
+          "surface": "の",
+          "reading": "",
+          "meaning": "الـ",
+          "pos": "أداة",
+          "note": ""
+        },
+        {
+          "surface": "香り",
+          "reading": "かおり",
+          "meaning": "عبير / عبق",
           "pos": "اسم",
           "note": ""
         },
         {
           "surface": "が",
           "reading": "",
-          "meaning": "أداة الفاعل",
+          "meaning": "فاعل",
           "pos": "أداة",
           "note": ""
         },
         {
-          "surface": "美しい",
-          "reading": "うつくしい",
-          "meaning": "جميل",
-          "pos": "صفة-i",
-          "note": ""
-        },
-        {
-          "surface": "輪",
-          "reading": "わ",
-          "meaning": "دائرة / حلقة",
-          "pos": "اسم",
-          "note": ""
-        },
-        {
-          "surface": "を",
-          "reading": "",
-          "meaning": "أداة المفعول",
-          "pos": "أداة",
-          "note": ""
-        },
-        {
-          "surface": "描いていた",
-          "reading": "えがいていた",
-          "meaning": "كان يرسم",
+          "surface": "漂って",
+          "reading": "ただよって",
+          "meaning": "تفوح / تطفو",
           "pos": "فعل",
-          "note": "صيغة المستمر الماضي للفعل 描く"
+          "note": "صيغة te للفعل 漂う"
+        },
+        {
+          "surface": "きます",
+          "reading": "",
+          "meaning": "تأتي نحو",
+          "pos": "فعل",
+          "note": "فعل مساعد يدل على اقتراب الأثر"
         },
         {
           "surface": "。",
@@ -283,18 +180,44 @@
           "meaning": "",
           "pos": "ترقيم",
           "note": ""
-        },
+        }
+      ],
+      "translation_ar": "في منتصف التل، يقع مقهى صغير. وعندما تفتح بابه الخشبي، تفوح منه رائحة القهوة الزكية وتأخذك إلى عالمها."
+    },
+    {
+      "tokens": [
         {
-          "surface": "その",
-          "reading": "",
-          "meaning": "ذلك",
-          "pos": "اسم إشارة",
+          "surface": "私",
+          "reading": "わたし",
+          "meaning": "أنا",
+          "pos": "ضمير",
           "note": ""
         },
         {
-          "surface": "隣",
-          "reading": "となり",
-          "meaning": "بجوار",
+          "surface": "は",
+          "reading": "",
+          "meaning": "المبتدأ",
+          "pos": "أداة",
+          "note": "أداة موضوع الكلام"
+        },
+        {
+          "surface": "窓側",
+          "reading": "まどがわ",
+          "meaning": "جانب النافذة",
+          "pos": "اسم",
+          "note": ""
+        },
+        {
+          "surface": "の",
+          "reading": "",
+          "meaning": "في / الـ",
+          "pos": "أداة",
+          "note": ""
+        },
+        {
+          "surface": "席",
+          "reading": "せき",
+          "meaning": "مقعد",
           "pos": "اسم",
           "note": ""
         },
@@ -306,10 +229,17 @@
           "note": ""
         },
         {
-          "surface": "ある",
-          "reading": "",
-          "meaning": "الموجود",
+          "surface": "座り",
+          "reading": "すわり",
+          "meaning": "جلست و...",
           "pos": "فعل",
+          "note": "صيغة الربط (連用形)"
+        },
+        {
+          "surface": "、",
+          "reading": "",
+          "meaning": "",
+          "pos": "ترقيم",
           "note": ""
         },
         {
@@ -320,16 +250,58 @@
           "note": ""
         },
         {
-          "surface": "ベンチ",
-          "reading": "",
-          "meaning": "مقعد خشبي",
+          "surface": "本",
+          "reading": "ほん",
+          "meaning": "كتاب",
           "pos": "اسم",
           "note": ""
         },
         {
-          "surface": "は",
+          "surface": "を",
           "reading": "",
-          "meaning": "أداة المبتدأ",
+          "meaning": "مفعول به",
+          "pos": "أداة",
+          "note": ""
+        },
+        {
+          "surface": "開きました",
+          "reading": "ひらきました",
+          "meaning": "فتحت",
+          "pos": "فعل",
+          "note": "ماضي مؤدب"
+        },
+        {
+          "surface": "。",
+          "reading": "",
+          "meaning": "",
+          "pos": "ترقيم",
+          "note": ""
+        },
+        {
+          "surface": "ページ",
+          "reading": "",
+          "meaning": "صفحات",
+          "pos": "اسم",
+          "note": ""
+        },
+        {
+          "surface": "の",
+          "reading": "",
+          "meaning": "الـ",
+          "pos": "أداة",
+          "note": ""
+        },
+        {
+          "surface": "間",
+          "reading": "あいだ",
+          "meaning": "بين",
+          "pos": "اسم",
+          "note": ""
+        },
+        {
+          "surface": "から",
+          "reading": "",
+          "meaning": "من",
           "pos": "أداة",
           "note": ""
         },
@@ -341,25 +313,144 @@
           "note": ""
         },
         {
-          "surface": "しっとり",
-          "reading": "",
-          "meaning": "برطوبة / بنداوة",
-          "pos": "ظرف",
-          "note": "محاكاة صوتية ومعنوية"
+          "surface": "一枚",
+          "reading": "いちまい",
+          "meaning": "ورقة واحدة / صورة واحدة",
+          "pos": "اسم",
+          "note": "معدود للأشياء المسطحة"
         },
         {
-          "surface": "と",
+          "surface": "の",
           "reading": "",
-          "meaning": "أداة ربط الظرف",
+          "meaning": "من الـ",
           "pos": "أداة",
           "note": ""
         },
         {
-          "surface": "濡れていた",
-          "reading": "ぬれていた",
-          "meaning": "كان مبتلاً",
+          "surface": "古びた",
+          "reading": "ふるびた",
+          "meaning": "قديمة / عتيقة",
           "pos": "فعل",
-          "note": "صيغة المستمر الماضي للفعل 濡れる"
+          "note": "صفة فعلية في الماضي"
+        },
+        {
+          "surface": "写真",
+          "reading": "しゃしん",
+          "meaning": "صورة فوتوغرافية",
+          "pos": "اسم",
+          "note": ""
+        },
+        {
+          "surface": "が",
+          "reading": "",
+          "meaning": "فاعل",
+          "pos": "أداة",
+          "note": ""
+        },
+        {
+          "surface": "こぼれ落ちました",
+          "reading": "こぼれおちました",
+          "meaning": "تساقطت / سقطت",
+          "pos": "فعل",
+          "note": "فعل مركب في الماضي"
+        },
+        {
+          "surface": "。",
+          "reading": "",
+          "meaning": "",
+          "pos": "ترقيم",
+          "note": ""
+        },
+        {
+          "surface": "そこ",
+          "reading": "",
+          "meaning": "هناك",
+          "pos": "ضمير",
+          "note": "اسم إشارة للمكان"
+        },
+        {
+          "surface": "に",
+          "reading": "",
+          "meaning": "في",
+          "pos": "أداة",
+          "note": ""
+        },
+        {
+          "surface": "は",
+          "reading": "",
+          "meaning": "المبتدأ",
+          "pos": "أداة",
+          "note": ""
+        },
+        {
+          "surface": "、",
+          "reading": "",
+          "meaning": "",
+          "pos": "ترقيم",
+          "note": ""
+        },
+        {
+          "surface": "若い",
+          "reading": "わかい",
+          "meaning": "شاب",
+          "pos": "صفة-i",
+          "note": ""
+        },
+        {
+          "surface": "頃",
+          "reading": "ころ",
+          "meaning": "أيام / زمان",
+          "pos": "اسم",
+          "note": ""
+        },
+        {
+          "surface": "の",
+          "reading": "",
+          "meaning": "الـ",
+          "pos": "أداة",
+          "note": ""
+        },
+        {
+          "surface": "店主",
+          "reading": "てんしゅ",
+          "meaning": "صاحب المقهى",
+          "pos": "اسم",
+          "note": ""
+        },
+        {
+          "surface": "が",
+          "reading": "",
+          "meaning": "فاعل",
+          "pos": "أداة",
+          "note": ""
+        },
+        {
+          "surface": "笑顔",
+          "reading": "えがお",
+          "meaning": "ابتسامة",
+          "pos": "اسم",
+          "note": ""
+        },
+        {
+          "surface": "で",
+          "reading": "",
+          "meaning": "بـ",
+          "pos": "أداة",
+          "note": "تحدد الحال"
+        },
+        {
+          "surface": "立って",
+          "reading": "たって",
+          "meaning": "واقفاً",
+          "pos": "فعل",
+          "note": "صيغة te للفعل 立つ"
+        },
+        {
+          "surface": "いました",
+          "reading": "",
+          "meaning": "كان",
+          "pos": "فعل",
+          "note": "فعل مساعد للماضي المستمر"
         },
         {
           "surface": "。",
@@ -369,10 +460,24 @@
           "note": ""
         }
       ],
-      "translation_ar": "على سطح الماء، كانت قطرات المطر المتساقطة ترسم دوائر جميلة. وكان المقعد القديم الممتد بجوار البركة مبتلاً بنشوة ورطوبة هادئة."
+      "translation_ar": "جلستُ في المقعد الملاطِم للنافذة، وفتحتُ كتاباً قديماً. ومن بين صفحاته، سقطت صورة قديمة عتيقة. وكان صاحب المقهى يظهر فيها واقفاً بابتسامة مشرقة في أيام شبابه."
     },
     {
       "tokens": [
+        {
+          "surface": "店主",
+          "reading": "てんしゅ",
+          "meaning": "صاحب المقهى",
+          "pos": "اسم",
+          "note": ""
+        },
+        {
+          "surface": "は",
+          "reading": "",
+          "meaning": "المبتدأ",
+          "pos": "أداة",
+          "note": ""
+        },
         {
           "surface": "温かい",
           "reading": "あたたかい",
@@ -381,31 +486,52 @@
           "note": ""
         },
         {
-          "surface": "紅茶",
-          "reading": "こうちゃ",
-          "meaning": "شاي أحمر",
+          "surface": "カップ",
+          "reading": "かっぷ",
+          "meaning": "كوب",
           "pos": "اسم",
           "note": ""
         },
         {
           "surface": "を",
           "reading": "",
-          "meaning": "أداة المفعول",
+          "meaning": "مفعول به",
           "pos": "أداة",
           "note": ""
         },
         {
-          "surface": "飲みながら",
-          "reading": "のみながら",
-          "meaning": "أثناء الشرب",
+          "surface": "置き",
+          "reading": "おき",
+          "meaning": "وضَعَ و...",
           "pos": "فعل",
-          "note": "تركيب 飲 (جذر الفعل) + ながら (أثناء)"
+          "note": "صيغة الربط"
         },
         {
           "surface": "、",
           "reading": "",
           "meaning": "",
           "pos": "ترقيم",
+          "note": ""
+        },
+        {
+          "surface": "「",
+          "reading": "",
+          "meaning": "",
+          "pos": "ترقيم",
+          "note": ""
+        },
+        {
+          "surface": "それ",
+          "reading": "",
+          "meaning": "تلك",
+          "pos": "ضمير",
+          "note": "إشارة للمشار إليه قريب من المخاطب"
+        },
+        {
+          "surface": "は",
+          "reading": "",
+          "meaning": "المبتدأ",
+          "pos": "أداة",
           "note": ""
         },
         {
@@ -416,53 +542,60 @@
           "note": ""
         },
         {
-          "surface": "は",
+          "surface": "の",
           "reading": "",
-          "meaning": "أداة المبتدأ",
+          "meaning": "الخاصة بي",
           "pos": "أداة",
+          "note": "ملكية"
+        },
+        {
+          "surface": "大切な",
+          "reading": "たいせつな",
+          "meaning": "ثريّة / عزيزة",
+          "pos": "صفة-na",
           "note": ""
         },
         {
-          "surface": "窓辺",
-          "reading": "まどべ",
-          "meaning": "جانب النافذة",
+          "surface": "思い出",
+          "reading": "おもいで",
+          "meaning": "ذكرى",
           "pos": "اسم",
           "note": ""
         },
         {
-          "surface": "で",
+          "surface": "です",
           "reading": "",
-          "meaning": "عند / في",
-          "pos": "أداة",
-          "note": "أداة تحديد مكان الفعل"
-        },
-        {
-          "surface": "その",
-          "reading": "",
-          "meaning": "ذلك",
-          "pos": "اسم إشارة",
-          "note": ""
-        },
-        {
-          "surface": "景色",
-          "reading": "けしき",
-          "meaning": "منظر / مشهد",
-          "pos": "اسم",
-          "note": ""
-        },
-        {
-          "surface": "を",
-          "reading": "",
-          "meaning": "أداة المفعول",
-          "pos": "أداة",
-          "note": ""
-        },
-        {
-          "surface": "眺めた",
-          "reading": "ながめた",
-          "meaning": "تأمل / رقب",
+          "meaning": "تكون",
           "pos": "فعل",
-          "note": "صيغة الماضي للفعل 眺める"
+          "note": "رابطة إسنادية"
+        },
+        {
+          "surface": "」",
+          "reading": "",
+          "meaning": "",
+          "pos": "ترقيم",
+          "note": ""
+        },
+        {
+          "surface": "と",
+          "reading": "",
+          "meaning": "قائلاً",
+          "pos": "أداة",
+          "note": "أداة اقتباس"
+        },
+        {
+          "surface": "静かに",
+          "reading": "しずかに",
+          "meaning": "بهدوء",
+          "pos": "ظرف",
+          "note": "حاليّ من الصفة 静か"
+        },
+        {
+          "surface": "微笑みました",
+          "reading": "ほほえみました",
+          "meaning": "ابتسم",
+          "pos": "فعل",
+          "note": "ماضي مؤدب"
         },
         {
           "surface": "。",
@@ -472,32 +605,32 @@
           "note": ""
         },
         {
-          "surface": "忙しい",
-          "reading": "いそがしい",
-          "meaning": "مزدحم / انشغالي",
-          "pos": "صفة-i",
-          "note": ""
-        },
-        {
-          "surface": "日常",
-          "reading": "にちじょう",
-          "meaning": "الحياة اليومية",
+          "surface": "夕暮れ",
+          "reading": "ゆうぐれ",
+          "meaning": "الغروب",
           "pos": "اسم",
           "note": ""
         },
         {
-          "surface": "を",
+          "surface": "の",
           "reading": "",
-          "meaning": "أداة المفعول",
+          "meaning": "الـ",
           "pos": "أداة",
           "note": ""
         },
         {
-          "surface": "忘れて",
-          "reading": "わすれて",
-          "meaning": "نسي و...",
-          "pos": "فعل",
-          "note": "صيغة te للفعل 忘れる"
+          "surface": "光",
+          "reading": "ひかり",
+          "meaning": "ضوء",
+          "pos": "اسم",
+          "note": ""
+        },
+        {
+          "surface": "が",
+          "reading": "",
+          "meaning": "فاعل",
+          "pos": "أداة",
+          "note": ""
         },
         {
           "surface": "、",
@@ -507,74 +640,39 @@
           "note": ""
         },
         {
-          "surface": "時間",
-          "reading": "じかん",
-          "meaning": "الوقت",
+          "surface": "店内",
+          "reading": "てんない",
+          "meaning": "داخل المقهى",
           "pos": "اسم",
-          "note": ""
-        },
-        {
-          "surface": "の",
-          "reading": "",
-          "meaning": "الخاص بـ",
-          "pos": "أداة",
-          "note": ""
-        },
-        {
-          "surface": "流れ",
-          "reading": "ながれ",
-          "meaning": "سريان / تدفق",
-          "pos": "اسم",
-          "note": ""
-        },
-        {
-          "surface": "が",
-          "reading": "",
-          "meaning": "أداة الفاعل",
-          "pos": "أداة",
-          "note": ""
-        },
-        {
-          "surface": "ゆっくり",
-          "reading": "",
-          "meaning": "ببطء",
-          "pos": "ظرف",
           "note": ""
         },
         {
           "surface": "に",
           "reading": "",
-          "meaning": "إلى",
-          "pos": "أداة",
-          "note": "تتحول الصفة أو الحالة"
-        },
-        {
-          "surface": "なった",
-          "reading": "",
-          "meaning": "أصبح",
-          "pos": "فعل",
-          "note": "ماضي なる"
-        },
-        {
-          "surface": "気",
-          "reading": "き",
-          "meaning": "شعور / إحساس",
-          "pos": "اسم",
-          "note": ""
-        },
-        {
-          "surface": "が",
-          "reading": "",
-          "meaning": "أداة الفاعل",
+          "meaning": "في",
           "pos": "أداة",
           "note": ""
         },
         {
-          "surface": "した",
-          "reading": "",
-          "meaning": "شعر بـ",
+          "surface": "優しく",
+          "reading": "やさしく",
+          "meaning": "برفق / بلطف",
+          "pos": "ظرف",
+          "note": "حاليّ من الصفة 優しい"
+        },
+        {
+          "surface": "広がって",
+          "reading": "ひろがって",
+          "meaning": "تنتشر",
           "pos": "فعل",
-          "note": "تعبير 気がする في الماضي"
+          "note": "صيغة te للفعل 広がる"
+        },
+        {
+          "surface": "いました",
+          "reading": "",
+          "meaning": "كانت",
+          "pos": "فعل",
+          "note": "فعل مساعد يدل على الاستمرار في الماضي"
         },
         {
           "surface": "。",
@@ -584,8 +682,8 @@
           "note": ""
         }
       ],
-      "translation_ar": "أثناء ارتشافي كوباً من الشاي الدافئ، أخذت أرقب ذلك المشهد البديع من جوار النافذة. تناسيت صخب الحياة اليومية، وشعرت وكأن تدفق الوقت قد أصبح أكثر رفقاً وبطئاً."
+      "translation_ar": "وضع صاحب المقهى كوباً دافئاً أمام، وابتسم بهدوء قائلاً: «تلك ذكراي العزيزة». وفي تلك الأثناء، كان ضوء الغروب يتسلل وينتشر برفق في أنحاء المكان."
     }
   ],
-  "date": "2027-01-01"
+  "date": "2027-01-02"
 }
